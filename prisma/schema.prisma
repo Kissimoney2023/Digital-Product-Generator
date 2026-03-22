@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductType {
+  EBOOK
+  PLANNER
+  PROMPT_PACK
+  JOURNAL
+  WORKBOOK
+  CHECKLIST
+  SWIPE_FILE
+}
+
+model Product {
+  id                   String      @id @default(cuid())
+  niche                String
+  audience             String
+  productType          ProductType
+  tone                 String
+  desiredLength        String
+  monetizationGoal     String
+  titleOptions         Json
+  subtitleOptions      Json
+  promiseStatement     String
+  outline              Json
+  contentMarkdown      String
+  gumroadDescription   String
+  faq                  String
+  coverImagePrompt     String
+  upsells              Json
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+}
