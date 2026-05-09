@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Spreadsheet Business Blueprint</title>
+  <style>
+    :root { --bg:#fff8f1; --panel:#fff; --accent:#d35400; --accent-dark:#8f3b00; --text:#2d1d12; --muted:#6f5a4a; --border:#ffd8be; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:linear-gradient(180deg,var(--bg) 0%,#fff 100%); color:var(--text); overflow-y:auto; }
+    .app { display:flex; min-height:100vh; }
+    .tabs { width:30%; min-width:260px; background:var(--panel); border-right:1px solid var(--border); padding:18px; position:sticky; top:0; max-height:100vh; overflow-y:auto; }
+    .content { width:70%; padding:20px; overflow-y:auto; }
+    h1 { margin:0 0 10px; color:var(--accent-dark); font-size:1.6rem; }
+    h2 { margin-top:0; color:var(--accent-dark); }
+    .tab-btn { width:100%; text-align:left; border:1px solid var(--border); background:#fff; color:var(--text); border-radius:10px; padding:12px; margin-bottom:10px; cursor:pointer; font-weight:bold; }
+    .tab-btn:hover,.tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .panel { display:none; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px; }
+    .panel.active { display:block; }
+    .dashboard-card,.list-item,.resource-box { border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; background:#fff; }
+    label { display:block; margin:10px 0 4px; font-weight:bold; }
+    input { width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); }
+    .metric { margin-top:12px; font-size:1.05rem; font-weight:bold; color:var(--accent-dark); }
+    .bar { height:16px; background:var(--accent); border-radius:999px; width:0; transition:width .2s ease; }
+    .toggle { width:100%; border:0; background:#fff; text-align:left; padding:8px; cursor:pointer; font-weight:bold; color:#3c2b1f; }
+    .toggle small { color:var(--muted); font-weight:normal; }
+    .detail { display:none; padding:0 8px 8px; color:#513e31; background:#fffcf8; }
+    .resource-text { width:100%; height:150px; border:1px solid var(--border); border-radius:8px; padding:10px; resize:vertical; white-space:pre-wrap; }
+    .copy-btn { margin-top:8px; padding:10px 14px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+    a { color:var(--accent-dark); }
+    @media (max-width:900px){ .app{flex-direction:column;} .tabs,.content{width:100%;max-height:none;position:static;} .tabs{border-right:0;border-bottom:1px solid var(--border);} }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="tabs">
+      <h1>AI Spreadsheet Blueprint</h1>
+      <button class="tab-btn active" data-tab="dashboard">Main Dashboard</button>
+      <button class="tab-btn" data-tab="titles">1. 10 Digital Product Titles</button>
+      <button class="tab-btn" data-tab="competitors">2. 10 Competitors (not big, well-known brands)</button>
+      <button class="tab-btn" data-tab="domains">3. 10 Domains/brand names to Choose From</button>
+      <button class="tab-btn" data-tab="blogs">4. 10 Blog Ideas (for initial blog postings)</button>
+      <button class="tab-btn" data-tab="checklist">5. Step-by-Step Checklist</button>
+      <button class="tab-btn" data-tab="resources">6. Resources</button>
+    </aside>
+    <main class="content">
+      <section id="dashboard" class="panel active"></section>
+      <section id="titles" class="panel"></section>
+      <section id="competitors" class="panel"></section>
+      <section id="domains" class="panel"></section>
+      <section id="blogs" class="panel"></section>
+      <section id="checklist" class="panel"></section>
+      <section id="resources" class="panel"></section>
+    </main>
+  </div>
+  <script>
+    const titles=[["AI Prompt Pack Sales Tracker Spreadsheet","4,400/mo"],["AI Freelance Income & Client Pipeline Sheet","3,900/mo"],["AI Content Planner & ROI Spreadsheet","3,600/mo"],["Beginner AI Business Budget Spreadsheet","3,200/mo"],["AI Side Hustle Profit Calculator Workbook","2,900/mo"],["Gumroad Product Launch KPI Tracker","2,700/mo"],["AI Tool Subscription Cost Optimizer","2,300/mo"],["Social Media AI Offer Performance Dashboard","2,100/mo"],["AI Digital Product Pricing Experiment Sheet","1,900/mo"],["30-Day AI Micro-Product Revenue Planner","1,700/mo"]];
+    const blogs=[["How Beginners Can Make Their First $100 With an AI Spreadsheet","5,200/mo"],["Best AI Spreadsheet Ideas to Sell on Gumroad in 2026","4,700/mo"],["AI Side Hustle Math: Traffic, Conversion, and Profit Explained","4,100/mo"],["10 Mistakes New Creators Make When Selling Digital Spreadsheets","3,800/mo"],["How to Validate an AI Spreadsheet Product Before Building It","3,300/mo"],["Organic Social Media Plan to Sell AI Templates","3,000/mo"],["How to Price Your First AI Spreadsheet for Fast Sales","2,700/mo"],["Simple Gumroad Funnel for Spreadsheet Creators","2,300/mo"],["Using Customer Feedback to Improve AI Templates","2,000/mo"],["Monthly KPI Dashboard Every Digital Product Seller Needs","1,800/mo"]];
+    const competitors=[["The Spreadsheet Wiz","https://thespreadsheetwiz.com"],["Someka","https://www.someka.net"],["Eloquens Templates","https://www.eloquens.com"],["Template Dashboard","https://templatedashboard.com"],["The Productive Engineer","https://www.productiveengineer.com"],["Lido Templates","https://www.lido.app/templates"],["Sourcetable Templates","https://sourcetable.com/templates"],["Notion2Sheets Shop","https://notion2sheets.com"],["Gridfiti Shop","https://shop.gridfiti.com"],["Spread Stack","https://spreadstack.co"]];
+
+    document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('active');document.getElementById(btn.dataset.tab).classList.toggle('active');}));
+
+    document.getElementById('dashboard').innerHTML=`<h2>Business Summary</h2><div class="dashboard-card"><p><strong>Product Type:</strong> Spreadsheet</p><p><strong>Niche:</strong> Artificial Intelligence</p><p><strong>Skill Level:</strong> Beginner</p><p><strong>Primary Goal:</strong> Generate Income</p><p><strong>Selling Platform:</strong> Gumroad</p><p><strong>Color Scheme:</strong> Minimal & Modern</p><p><strong>Promotion Strategy:</strong> Social Media (Organic)</p></div><div class="dashboard-card"><label for="price">Planned price of first digital product ($)</label><input id="price" type="number" min="1" value="29"/><label for="traffic">Estimated daily traffic (visitors/day)</label><input id="traffic" type="number" min="0" value="150"/><label for="conversion">Average conversion rate (%)</label><input id="conversion" type="number" min="0" max="100" step="0.1" value="2"/><div class="metric" id="revenueText"></div><small>Revenue Strength Meter</small><div style="background:#f3ddd0;border-radius:999px"><div class="bar" id="revenueBar"></div></div></div>`;
+
+    function renderRanked(id,heading,items){const c=document.getElementById(id);c.innerHTML=`<h2>${heading}</h2>`+items.map((x,i)=>`<div class="list-item"><button class="toggle">#${i+1} ${x[0]}<br><small>Click to view estimated monthly search terms</small></button><div class="detail"><strong>Estimated monthly search terms:</strong> ${x[1]}</div></div>`).join('');}
+    renderRanked('titles','10 Digital Product Titles (Best to Least by estimated search demand)',titles);
+    renderRanked('blogs','10 Blog Ideas (Best to Least by estimated search demand)',blogs);
+    document.getElementById('competitors').innerHTML='<h2>10 Competitors (AI / Spreadsheet digital products)</h2>'+competitors.map((c,i)=>`<div class="list-item"><button class="toggle">#${i+1} ${c[0]}</button><div class="detail"><a href="${c[1]}" target="_blank" rel="noopener noreferrer">${c[1]}</a></div></div>`).join('');
+    document.getElementById('domains').innerHTML='<h2>10 Domains/Brand Names to Choose From</h2><ol><li>PromptProfitSheets.com</li><li>AISheetStarter.com</li><li>IncomeGridAI.com</li><li>CreatorSheetLab.com</li><li>SmartTemplateMint.com</li><li>OrangeCellStudio.com</li><li>AIGumroadSheets.com</li><li>SheetLaunchKit.com</li><li>MinimalAISpreads.com</li><li>RevenueRows.com</li></ol>';
+    document.getElementById('checklist').innerHTML='<h2>Step-by-Step Checklist</h2><ol><li>Pick 1 title and define one clear outcome.</li><li>Design Inputs, Calculations, Dashboard tabs.</li><li>Build formula-safe v1 sheet.</li><li>Add charts and conditional formatting.</li><li>Write quick-start guide.</li><li>Run test with 3 beginners.</li><li>Package .xlsx + guide for Gumroad.</li><li>Price test and track conversion.</li><li>Post organic social proof content weekly.</li><li>Iterate monthly from buyer feedback.</li></ol>';
+    const claudePrompt='Create an Excel workbook for beginner creators selling AI-themed digital products on Gumroad. Include sheets: Inputs, Revenue Forecast, Offer Pricing, Traffic & Conversion Tracker, Expense Tracker, KPI Dashboard, and 30-Day Action Plan. Inputs: price, daily traffic, conversion rate, refunds, ad spend. Outputs: monthly revenue, net profit, break-even days, top channels. Add formulas, conditional formatting, dropdowns, and charts.';
+    document.getElementById('resources').innerHTML=`<h2>Resources</h2><div class="resource-box"><h3>Build Instructions</h3><ul><li>Build tabs: Inputs → Calculations → Dashboard → How-to Guide.</li><li>Keep style minimal with dark orange highlights.</li><li>Export .xlsx + PDF quick-start for Gumroad buyers.</li><li>Create 5 screenshots and 1 short demo video for social media.</li></ul></div><div class="resource-box"><h3>Claude Prompt (~400 chars)</h3><textarea class="resource-text" id="claudePrompt">${claudePrompt}</textarea><button class="copy-btn" data-copy="claudePrompt">Copy Prompt</button></div>`;
+
+    document.addEventListener('click',e=>{if(e.target.classList.contains('toggle')){const d=e.target.nextElementSibling;d.style.display=d.style.display==='block'?'none':'block';}if(e.target.classList.contains('copy-btn')){const t=document.getElementById(e.target.dataset.copy);navigator.clipboard.writeText(t.value);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy Prompt',1200);}});
+    function updateRevenue(){const p=+document.getElementById('price').value||0,t=+document.getElementById('traffic').value||0,c=(+document.getElementById('conversion').value||0)/100,m=t*c*p*30;document.getElementById('revenueText').textContent=`Estimated Monthly Revenue: $${m.toLocaleString(undefined,{maximumFractionDigits:2})}`;document.getElementById('revenueBar').style.width=Math.min((m/10000)*100,100)+'%';}
+    ['price','traffic','conversion'].forEach(id=>document.getElementById(id).addEventListener('input',updateRevenue));
+    updateRevenue();
+  </script>
+</body>
+</html>
